@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Secretária Chat Adão: organização pessoal e comercial.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Secretária Chat Adão</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f31;--panel2:#1a2940;--ink:#f4f7fb;--muted:#9aabc2;--accent:#27d3a2;--blue:#5da8ff;--line:#293951}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:84px}
+header{padding:24px 18px 18px;background:linear-gradient(135deg,#172a43,#101827 70%);border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+h1{font-size:25px;margin:5px 0 4px}header p{margin:0;color:var(--muted);font-size:13px}
+main{padding:16px;max-width:650px;margin:auto}.greeting{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.date{font-size:12px;color:var(--muted)}.section-title{font-size:16px;margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat strong{font-size:24px;display:block}.stat span{color:var(--muted);font-size:12px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.action{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:14px;padding:14px;text-align:left;font-weight:700}
+.action small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.card{margin-bottom:9px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.muted{color:var(--muted);font-size:12px}.pill{font-size:11px;padding:5px 8px;border-radius:30px;background:#183d3a;color:#71f0c6}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101a2a;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center}nav button.active{color:var(--accent)}nav b{font-size:19px}
+.view{display:none}.view.active{display:block}
+input,textarea,select{width:100%;background:#0d1726;border:1px solid var(--line);color:var(--ink);padding:12px;border-radius:10px;margin:6px 0 12px;font:inherit}
+label{font-size:12px;color:var(--muted)}.primary{background:var(--accent);color:#06241c;border:0;border-radius:11px;padding:12px 16px;font-weight:800;width:100%}
+.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.item-title{font-weight:700}.empty{color:var(--muted);text-align:center;padding:24px 8px}
+textarea{min-height:75px} .topline{display:flex;justify-content:space-between;align-items:center}
+</style></head>
+<body>
+<header><div class="eyebrow">Assistente pessoal e comercial</div><h1>Secretária Chat Adão</h1><p>Sua rotina organizada em um só lugar.</p></header>
+<main>
+<section id="home" class="view active">
+ <div class="greeting"><div><div class="eyebrow">Painel do dia</div><div style="font-size:19px;font-weight:750">Olá, Adão!</div></div><div class="date" id="today"></div></div>
+ <div class="grid">
+  <div class="stat"><strong id="taskCount">0</strong><span>Tarefas pendentes</span></div>
+  <div class="stat"><strong id="clientCount">0</strong><span>Clientes cadastrados</span></div>
+ </div>
+ <h2 class="section-title">Acesso rápido</h2>
+ <div class="actions">
+  <button class="action" onclick="go('tasks')">＋ Nova tarefa<small>Organize seu dia</small></button>
+  <button class="action" onclick="go('clients')">＋ Novo cliente<small>Guarde contatos</small></button>
+  <button class="action" onclick="go('agenda')">▦ Agenda<small>Reuniões e retornos</small></button>
+  <button class="action" onclick="go('notes')">✎ Anotações<small>Ideias e recados</small></button>
+ </div>
+ <h2 class="section-title">Próximas tarefas</h2><div id="homeTasks"></div>
+ <p class="muted" style="margin-top:18px">Modelo inicial • Os dados ficam salvos neste navegador do aparelho.</p>
+</section>
+<section id="tasks" class="view">
+ <div class="topline"><h2>Tarefas</h2><span class="pill">Organização</span></div>
+ <form id="taskForm"><label>O que precisa fazer?</label><input id="taskText" required placeholder="Ex.: Retornar ligação para cliente">
+ <label>Data</label><input id="taskDate" type="date"><button class="primary">Adicionar tarefa</button></form>
+ <h3 class="section-title">Minha lista</h3><div id="taskList"></div>
+</section>
+<section id="clients" class="view">
+ <div class="topline"><h2>Clientes</h2><span class="pill">Contatos</span></div>
+ <form id="clientForm"><label>Nome / Empresa</label><input id="clientName" required placeholder="Nome do cliente">
+ <label>Telefone / WhatsApp</label><input id="clientPhone" placeholder="(00) 00000-0000">
+ <label>Observação</label><textarea id="clientNote" placeholder="O que preciso lembrar sobre esse contato?"></textarea>
+ <button class="primary">Salvar cliente</button></form><h3 class="section-title">Carteira de contatos</h3><div id="clientList"></div>
+</section>
+<section id="agenda" class="view">
+ <h2>Agenda</h2><p class="muted">Cadastre reuniões, visitas e retornos importantes.</p>
+ <form id="eventForm"><label>Compromisso</label><input id="eventName" required placeholder="Ex.: Reunião comercial">
+ <label>Data e horário</label><input id="eventDate" type="datetime-local" required><button class="primary">Salvar compromisso</button></form>
+ <h3 class="section-title">Compromissos</h3><div id="eventList"></div>
+</section>
+<section id="notes" class="view">
+ <h2>Anotações</h2><p class="muted">Registre ideias, recados e informações rápidas.</p>
+ <textarea id="noteText" placeholder="Escreva sua anotação..."></textarea><button class="primary" onclick="saveNote()">Salvar anotação</button>
+ <h3 class="section-title">Anotações salvas</h3><div id="noteList"></div>
+</section>
+</main>
+<nav>
+ <button class="active" data-page="home" onclick="go('home')"><b>⌂</b>Início</button>
+ <button data-page="tasks" onclick="go('tasks')"><b>✓</b>Tarefas</button>
+ <button data-page="clients" onclick="go('clients')"><b>♙</b>Clientes</button>
+ <button data-page="agenda" onclick="go('agenda')"><b>▦</b>Agenda</button>
+ <button data-page="notes" onclick="go('notes')"><b>✎</b>Notas</button>
+</nav>
+<script>
+const read=k=>JSON.parse(localStorage.getItem('scadao_'+k)||'[]');
+const write=(k,v)=>localStorage.setItem('scadao_'+k,JSON.stringify(v));
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function go(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));render()}
+function removeItem(key,i){let a=read(key);a.splice(i,1);write(key,a);render()}
+function render(){
+ let tasks=read('tasks'),clients=read('clients'),events=read('events'),notes=read('notes');
+ document.getElementById('taskCount').textContent=tasks.filter(x=>!x.done).length;
+ document.getElementById('clientCount').textContent=clients.length;
+ const taskHTML=(arr)=>arr.length?arr.map((x,i)=>`<div class="card row"><div><div class="item-title" style="${x.done?'text-decoration:line-through;opacity:.55':''}">${esc(x.text)}</div><div class="muted">${esc(x.date||'Sem data')}</div></div><div style="display:flex;gap:6px"><button class="secondary" onclick="toggleTask(${i})">${x.done?'↶':'✓'}</button><button class="secondary" onclick="removeItem('tasks',${i})">×</button></div></div>`).join(''):'<div class="empty">Nenhuma tarefa cadastrada.</div>';
+ document.getElementById('taskList').innerHTML=taskHTML(tasks);
+ document.getElementById('homeTasks').innerHTML=taskHTML(tasks.filter(x=>!x.done).slice(0,3));
+ document.getElementById('clientList').innerHTML=clients.length?clients.map((x,i)=>`<div class="card"><div class="row"><div class="item-title">${esc(x.name)}</div><button class="secondary" onclick="removeItem('clients',${i})">×</button></div><div class="muted">${esc(x.phone)}</div><div>${esc(x.note)}</div></div>`).join(''):'<div class="empty">Seus clientes aparecerão aqui.</div>';
+ document.getElementById('eventList').innerHTML=events.length?events.map((x,i)=>`<div class="card row"><div><div class="item-title">${esc(x.name)}</div><div class="muted">${new Date(x.date).toLocaleString('pt-BR')}</div></div><button class="secondary" onclick="removeItem('events',${i})">×</button></div>`).join(''):'<div class="empty">Nenhum compromisso cadastrado.</div>';
+ document.getElementById('noteList').innerHTML=notes.length?notes.map((x,i)=>`<div class="card row"><div>${esc(x)}</div><button class="secondary" onclick="removeItem('notes',${i})">×</button></div>`).join(''):'<div class="empty">Nenhuma anotação salva.</div>';
+}
+function toggleTask(i){let a=read('tasks');a[i].done=!a[i].done;write('tasks',a);render()}
+document.getElementById('taskForm').onsubmit=e=>{e.preventDefault();let a=read('tasks');a.push({text:taskText.value,date:taskDate.value,done:false});write('tasks',a);taskText.value='';taskDate.value='';render()};
+document.getElementById('clientForm').onsubmit=e=>{e.preventDefault();let a=read('clients');a.push({name:clientName.value,phone:clientPhone.value,note:clientNote.value});write('clients',a);e.target.reset();render()};
+document.getElementById('eventForm').onsubmit=e=>{e.preventDefault();let a=read('events');a.push({name:eventName.value,date:eventDate.value});write('events',a);e.target.reset();render()};
+function saveNote(){let v=noteText.value.trim();if(!v)return;let a=read('notes');a.unshift(v);write('notes',a);noteText.value='';render()}
+document.getElementById('today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
+render();
+</script><script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
