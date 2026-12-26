@@ -1,0 +1,25 @@
+SECRETARIA DO ADÃO 1.1 — VERSÃO COM NUVEM
+
+O que esta versão prepara:
+- Login/cadastro por e-mail e senha via Supabase Auth.
+- Dados pessoais do app guardados numa linha por usuário no Supabase.
+- Proteção por Row Level Security: cada conta só acessa os próprios dados.
+- Dados locais continuam disponíveis no aparelho; sincronização ocorre quando conectado.
+
+CONFIGURAÇÃO NECESSÁRIA (uma vez):
+1. Crie um projeto no Supabase (supabase.com) e guarde a URL e a chave anon/public.
+2. No painel Supabase, abra SQL Editor, cole o arquivo supabase-schema.sql e execute.
+3. Em Authentication > Providers, deixe Email habilitado. Configure confirmação de e-mail conforme sua preferência.
+4. Abra supabase-config.js e substitua os dois textos COLE_AQUI pelos valores do projeto:
+   - Project URL
+   - anon/public key (NÃO use service_role nem secret key)
+5. Publique TODOS os arquivos da pasta em uma hospedagem HTTPS (GitHub Pages, por exemplo).
+6. Abra o site no Chrome Android e entre/crie sua conta na seção “Conta e sincronização”.
+
+IMPORTANTE:
+- Não envie sua senha para ninguém. Não publique service_role/secret key.
+- A URL e a chave anon/public são destinadas ao cliente; a segurança dos dados depende das políticas RLS incluídas no SQL.
+- Esta versão sincroniza um retrato dos dados do aplicativo por conta. Se editar o mesmo dado em dois aparelhos simultaneamente, a última gravação pode prevalecer.
+- Para primeiro acesso em um aparelho novo, entre na mesma conta com internet para recuperar os dados.
+- Ligações, WhatsApp e e-mail continuam abrindo os aplicativos correspondentes; o app não envia mensagens automaticamente.
+- A hospedagem HTTPS e a criação do projeto Supabase ainda precisam ser feitas na conta do usuário.

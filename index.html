@@ -1,114 +1,55 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827">
-<meta name="description" content="Secretária Chat Adão: organização pessoal e comercial.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>Secretária Chat Adão</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10243a"><meta name="description" content="Secretária pessoal e comercial do Adão"><link rel="manifest" href="manifest.webmanifest"><title>Secretária do Adão</title>
 <style>
-:root{--bg:#0b1220;--panel:#131f31;--panel2:#1a2940;--ink:#f4f7fb;--muted:#9aabc2;--accent:#27d3a2;--blue:#5da8ff;--line:#293951}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:84px}
-header{padding:24px 18px 18px;background:linear-gradient(135deg,#172a43,#101827 70%);border-bottom:1px solid var(--line)}
-.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
-h1{font-size:25px;margin:5px 0 4px}header p{margin:0;color:var(--muted);font-size:13px}
-main{padding:16px;max-width:650px;margin:auto}.greeting{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.date{font-size:12px;color:var(--muted)}.section-title{font-size:16px;margin:22px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
-.stat strong{font-size:24px;display:block}.stat span{color:var(--muted);font-size:12px}
-.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.action{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:14px;padding:14px;text-align:left;font-weight:700}
-.action small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
-.card{margin-bottom:9px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.muted{color:var(--muted);font-size:12px}.pill{font-size:11px;padding:5px 8px;border-radius:30px;background:#183d3a;color:#71f0c6}
-nav{position:fixed;bottom:0;left:0;right:0;background:#101a2a;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
-nav button{background:none;border:0;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center}nav button.active{color:var(--accent)}nav b{font-size:19px}
-.view{display:none}.view.active{display:block}
-input,textarea,select{width:100%;background:#0d1726;border:1px solid var(--line);color:var(--ink);padding:12px;border-radius:10px;margin:6px 0 12px;font:inherit}
-label{font-size:12px;color:var(--muted)}.primary{background:var(--accent);color:#06241c;border:0;border-radius:11px;padding:12px 16px;font-weight:800;width:100%}
-.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
-.item-title{font-weight:700}.empty{color:var(--muted);text-align:center;padding:24px 8px}
-textarea{min-height:75px} .topline{display:flex;justify-content:space-between;align-items:center}
-</style></head>
-<body>
-<header><div class="eyebrow">Assistente pessoal e comercial</div><h1>Secretária Chat Adão</h1><p>Sua rotina organizada em um só lugar.</p></header>
-<main>
-<section id="home" class="view active">
- <div class="greeting"><div><div class="eyebrow">Painel do dia</div><div style="font-size:19px;font-weight:750">Olá, Adão!</div></div><div class="date" id="today"></div></div>
- <div class="grid">
-  <div class="stat"><strong id="taskCount">0</strong><span>Tarefas pendentes</span></div>
-  <div class="stat"><strong id="clientCount">0</strong><span>Clientes cadastrados</span></div>
- </div>
- <h2 class="section-title">Acesso rápido</h2>
- <div class="actions">
-  <button class="action" onclick="go('tasks')">＋ Nova tarefa<small>Organize seu dia</small></button>
-  <button class="action" onclick="go('clients')">＋ Novo cliente<small>Guarde contatos</small></button>
-  <button class="action" onclick="go('agenda')">▦ Agenda<small>Reuniões e retornos</small></button>
-  <button class="action" onclick="go('notes')">✎ Anotações<small>Ideias e recados</small></button>
- </div>
- <h2 class="section-title">Próximas tarefas</h2><div id="homeTasks"></div>
- <p class="muted" style="margin-top:18px">Modelo inicial • Os dados ficam salvos neste navegador do aparelho.</p>
-</section>
-<section id="tasks" class="view">
- <div class="topline"><h2>Tarefas</h2><span class="pill">Organização</span></div>
- <form id="taskForm"><label>O que precisa fazer?</label><input id="taskText" required placeholder="Ex.: Retornar ligação para cliente">
- <label>Data</label><input id="taskDate" type="date"><button class="primary">Adicionar tarefa</button></form>
- <h3 class="section-title">Minha lista</h3><div id="taskList"></div>
-</section>
-<section id="clients" class="view">
- <div class="topline"><h2>Clientes</h2><span class="pill">Contatos</span></div>
- <form id="clientForm"><label>Nome / Empresa</label><input id="clientName" required placeholder="Nome do cliente">
- <label>Telefone / WhatsApp</label><input id="clientPhone" placeholder="(00) 00000-0000">
- <label>Observação</label><textarea id="clientNote" placeholder="O que preciso lembrar sobre esse contato?"></textarea>
- <button class="primary">Salvar cliente</button></form><h3 class="section-title">Carteira de contatos</h3><div id="clientList"></div>
-</section>
-<section id="agenda" class="view">
- <h2>Agenda</h2><p class="muted">Cadastre reuniões, visitas e retornos importantes.</p>
- <form id="eventForm"><label>Compromisso</label><input id="eventName" required placeholder="Ex.: Reunião comercial">
- <label>Data e horário</label><input id="eventDate" type="datetime-local" required><button class="primary">Salvar compromisso</button></form>
- <h3 class="section-title">Compromissos</h3><div id="eventList"></div>
-</section>
-<section id="notes" class="view">
- <h2>Anotações</h2><p class="muted">Registre ideias, recados e informações rápidas.</p>
- <textarea id="noteText" placeholder="Escreva sua anotação..."></textarea><button class="primary" onclick="saveNote()">Salvar anotação</button>
- <h3 class="section-title">Anotações salvas</h3><div id="noteList"></div>
-</section>
-</main>
-<nav>
- <button class="active" data-page="home" onclick="go('home')"><b>⌂</b>Início</button>
- <button data-page="tasks" onclick="go('tasks')"><b>✓</b>Tarefas</button>
- <button data-page="clients" onclick="go('clients')"><b>♙</b>Clientes</button>
- <button data-page="agenda" onclick="go('agenda')"><b>▦</b>Agenda</button>
- <button data-page="notes" onclick="go('notes')"><b>✎</b>Notas</button>
-</nav>
+:root{--navy:#10243a;--blue:#1769aa;--red:#d93636;--bg:#f2f5f8;--ink:#182433;--muted:#687789;--line:#e2e8ef}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:82px}.top{background:linear-gradient(135deg,#10243a,#174c78);color:white;padding:22px 17px 18px;border-radius:0 0 22px 22px}.top small{opacity:.8}.top h1{margin:4px 0;font-size:24px}.top p{margin:4px 0 0;opacity:.9}.wrap{max-width:760px;margin:auto;padding:14px}.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 13px}.tab{white-space:nowrap;border:0;border-radius:999px;padding:10px 14px;background:#e1e8ef;color:#23364b;font-weight:650}.tab.active{background:var(--navy);color:white}.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;box-shadow:0 3px 12px #142b4410}.card h2{font-size:18px;margin:0 0 10px}.muted,small{color:var(--muted)}input,textarea,select{width:100%;padding:12px;border:1px solid #ccd6e0;border-radius:10px;font:inherit;background:white;margin:5px 0 10px}textarea{resize:vertical}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:11px 14px;background:var(--blue);color:white;text-decoration:none;font:650 14px system-ui;cursor:pointer;margin:3px 4px 3px 0}.btn.dark{background:var(--navy)}.btn.red{background:var(--red)}.btn.light{background:#e9eff5;color:#20364c}.btn.green{background:#16805d}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.contact{padding:13px 0;border-top:1px solid var(--line)}.contact:first-child{border:0}.contact b{display:block;font-size:16px}.tag{font-size:12px;color:#526477}.task{display:flex;gap:9px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.task input{width:auto;margin:3px 0}.task.done span{text-decoration:line-through;color:#8793a0}.stat{font-size:25px;font-weight:800;color:var(--navy)}.hint{background:#eef5fb;border-left:4px solid var(--blue);padding:11px;border-radius:8px}.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:10px;text-align:center;color:var(--muted);font-size:12px}.hidden{display:none!important}
+</style></head><body>
+<header class="top"><small>BORA BAHIA · CENTRAL DE COMANDO</small><h1>Secretária do Adão</h1><p>Organize o dia. Cuide dos contatos. Faça o próximo movimento.</p></header>
+<main class="wrap">
+<section class="card" id="cloudCard"><h2>☁️ Conta e sincronização</h2><p class="muted" id="cloudStatus">Configure a conexão com a nuvem para acessar seus dados em outros aparelhos.</p><label>E-mail da conta</label><input id="cloudEmail" type="email" autocomplete="username" placeholder="Seu e-mail"><label>Senha</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Crie uma senha forte"><div class="row"><button class="btn dark" onclick="cloudSignIn()">Entrar</button><button class="btn" onclick="cloudSignUp()">Criar conta</button><button class="btn light" onclick="cloudSignOut()">Sair</button></div><small>Use uma conta pessoal. A senha fica no serviço de autenticação; não compartilhe sua senha nem chaves secretas.</small></section>
+<nav class="tabs"><button class="tab active" data-tab="inicio">Hoje</button><button class="tab" data-tab="clientes">Clientes</button><button class="tab" data-tab="tarefas">Agenda</button><button class="tab" data-tab="notas">Voz & notas</button><button class="tab" data-tab="mensagens">Mensagens</button></nav>
+<section id="inicio" class="panel active"><div class="card"><h2>Seu painel de hoje</h2><div class="row"><div><div class="stat" id="totalClientes">0</div><small>clientes na lista</small></div><div><div class="stat" id="totalPendentes">0</div><small>tarefas pendentes</small></div><div><div class="stat" id="totalFeitos">0</div><small>contatos realizados</small></div></div></div>
+<div class="card"><h2>Plano rápido do dia</h2><div class="hint" id="dica">Comece escolhendo três clientes prioritários. Faça contato, registre o resultado e agende o retorno.</div><div class="row" style="margin-top:9px"><button class="btn dark" onclick="abrir('clientes')">Ver clientes</button><button class="btn" onclick="abrir('tarefas')">Organizar agenda</button></div></div>
+<div class="card"><h2>Adicionar compromisso</h2><input id="quickTask" placeholder="Ex.: ligar para cliente X às 14h"><div class="row"><input id="quickDate" type="date"><button class="btn green" onclick="addTask('quickTask','quickDate')">Salvar tarefa</button></div></div>
+<div class="card"><h2>Treino comercial do dia</h2><b>Objetivo: descobrir a operação antes de oferecer preço.</b><p>“Como vocês recebem mercadorias de São Paulo ou Guarulhos? Quem costuma cuidar da contratação do frete e com que frequência fazem esses embarques?”</p><p class="muted">Dica: escute, anote origem, frequência, volume, destino e modalidade de pagamento. Só então ofereça uma cotação.</p></div></section>
+<section id="clientes" class="panel"><div class="card"><h2>Buscar clientes</h2><input id="busca" placeholder="Empresa ou cidade..." oninput="renderContacts()"><small>Os contatos abaixo foram importados do arquivo enviado. Confirme os telefones e e-mails antes de usar.</small><div id="lista"></div></div></section>
+<section id="tarefas" class="panel"><div class="card"><h2>Agenda e acompanhamento</h2><input id="taskText" placeholder="O que precisa fazer?"><div class="row"><input id="taskDate" type="date"><button class="btn green" onclick="addTask('taskText','taskDate')">Adicionar</button></div><div id="tasks"></div></div></section>
+<section id="notas" class="panel"><div class="card"><h2>Anotação rápida</h2><textarea id="nota" rows="5" placeholder="Registre conversa, necessidade do cliente, próximo passo..."></textarea><div class="row"><button class="btn" onclick="saveNote()">Salvar anotação</button><button class="btn light" onclick="voiceStart()">🎙️ Falar anotação</button><button class="btn red" onclick="voiceStop()">Parar voz</button></div><small id="voiceStatus">A transcrição por voz depende do suporte do navegador e pode exigir internet/permissão do microfone.</small></div><div class="card"><h2>Anotações salvas</h2><div id="notes"></div></div></section>
+<section id="mensagens" class="panel"><div class="card"><h2>Mensagem de WhatsApp</h2><textarea id="msg" rows="6"></textarea><button class="btn" onclick="copyText('msg')">Copiar mensagem</button><p class="muted">Edite a mensagem antes de abrir o WhatsApp do cliente.</p></div><div class="card"><h2>E-mail de prospecção</h2><label>Assunto</label><input id="assunto"><label>Mensagem</label><textarea id="emailBody" rows="8"></textarea><button class="btn" onclick="copyEmail()">Copiar e-mail</button><p class="muted">Na lista de clientes, toque em E-mail para abrir seu aplicativo de correio com os campos preenchidos. Revise e envie manualmente.</p></div></section>
+</main><footer class="bottom" id="footerStatus">Secretária do Adão · modo local até conectar a nuvem</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
 <script>
-const read=k=>JSON.parse(localStorage.getItem('scadao_'+k)||'[]');
-const write=(k,v)=>localStorage.setItem('scadao_'+k,JSON.stringify(v));
-const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function go(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));render()}
-function removeItem(key,i){let a=read(key);a.splice(i,1);write(key,a);render()}
-function render(){
- let tasks=read('tasks'),clients=read('clients'),events=read('events'),notes=read('notes');
- document.getElementById('taskCount').textContent=tasks.filter(x=>!x.done).length;
- document.getElementById('clientCount').textContent=clients.length;
- const taskHTML=(arr)=>arr.length?arr.map((x,i)=>`<div class="card row"><div><div class="item-title" style="${x.done?'text-decoration:line-through;opacity:.55':''}">${esc(x.text)}</div><div class="muted">${esc(x.date||'Sem data')}</div></div><div style="display:flex;gap:6px"><button class="secondary" onclick="toggleTask(${i})">${x.done?'↶':'✓'}</button><button class="secondary" onclick="removeItem('tasks',${i})">×</button></div></div>`).join(''):'<div class="empty">Nenhuma tarefa cadastrada.</div>';
- document.getElementById('taskList').innerHTML=taskHTML(tasks);
- document.getElementById('homeTasks').innerHTML=taskHTML(tasks.filter(x=>!x.done).slice(0,3));
- document.getElementById('clientList').innerHTML=clients.length?clients.map((x,i)=>`<div class="card"><div class="row"><div class="item-title">${esc(x.name)}</div><button class="secondary" onclick="removeItem('clients',${i})">×</button></div><div class="muted">${esc(x.phone)}</div><div>${esc(x.note)}</div></div>`).join(''):'<div class="empty">Seus clientes aparecerão aqui.</div>';
- document.getElementById('eventList').innerHTML=events.length?events.map((x,i)=>`<div class="card row"><div><div class="item-title">${esc(x.name)}</div><div class="muted">${new Date(x.date).toLocaleString('pt-BR')}</div></div><button class="secondary" onclick="removeItem('events',${i})">×</button></div>`).join(''):'<div class="empty">Nenhum compromisso cadastrado.</div>';
- document.getElementById('noteList').innerHTML=notes.length?notes.map((x,i)=>`<div class="card row"><div>${esc(x)}</div><button class="secondary" onclick="removeItem('notes',${i})">×</button></div>`).join(''):'<div class="empty">Nenhuma anotação salva.</div>';
-}
-function toggleTask(i){let a=read('tasks');a[i].done=!a[i].done;write('tasks',a);render()}
-document.getElementById('taskForm').onsubmit=e=>{e.preventDefault();let a=read('tasks');a.push({text:taskText.value,date:taskDate.value,done:false});write('tasks',a);taskText.value='';taskDate.value='';render()};
-document.getElementById('clientForm').onsubmit=e=>{e.preventDefault();let a=read('clients');a.push({name:clientName.value,phone:clientPhone.value,note:clientNote.value});write('clients',a);e.target.reset();render()};
-document.getElementById('eventForm').onsubmit=e=>{e.preventDefault();let a=read('events');a.push({name:eventName.value,date:eventDate.value});write('events',a);e.target.reset();render()};
-function saveNote(){let v=noteText.value.trim();if(!v)return;let a=read('notes');a.unshift(v);write('notes',a);noteText.value='';render()}
-document.getElementById('today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
-render();
-</script><script>
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-}
-</script>
-</body></html>
+let sb=null, cloudUser=null, syncTimer=null;
+const CLOUD_TABLE="adao_app_state";
+function cloudReady(){return !!(window.supabase && window.ADAO_SUPABASE_URL && window.ADAO_SUPABASE_ANON_KEY && !window.ADAO_SUPABASE_URL.includes("COLE_") && !window.ADAO_SUPABASE_ANON_KEY.includes("COLE_"));}
+function cloudInit(){if(!cloudReady()){$("cloudStatus").textContent="Falta configurar a URL e a chave pública do seu projeto Supabase no arquivo supabase-config.js.";return;}sb=window.supabase.createClient(window.ADAO_SUPABASE_URL,window.ADAO_SUPABASE_ANON_KEY);sb.auth.getSession().then(({data})=>{cloudUser=data.session?.user||null;updateCloudStatus();if(cloudUser)restoreCloud();});sb.auth.onAuthStateChange((_e,session)=>{cloudUser=session?.user||null;updateCloudStatus();if(cloudUser)setTimeout(restoreCloud,250);});}
+function updateCloudStatus(){const s=$("cloudStatus");if(!sb){s.textContent="Configure primeiro o projeto Supabase usando o guia LEIA-ME-CLOUD.txt.";return;}s.textContent=cloudUser?"Conectado: "+cloudUser.email+" · sincronização automática ativa quando houver internet.":"Desconectado. Entre ou crie sua conta para sincronizar.";$("footerStatus").textContent=cloudUser?"Secretária do Adão · nuvem conectada · alterações sincronizadas quando online":"Secretária do Adão · dados locais neste aparelho";}
+async function cloudSignUp(){if(!sb){alert("Configure o Supabase primeiro. Veja LEIA-ME-CLOUD.txt.");return;}const email=$("cloudEmail").value.trim(),password=$("cloudPassword").value;if(!email||password.length<8){alert("Informe um e-mail e uma senha com pelo menos 8 caracteres.");return;}const {error}=await sb.auth.signUp({email,password});if(error)alert(error.message);else alert("Cadastro iniciado. Se a confirmação de e-mail estiver ativa, confirme o endereço e depois entre.");}
+async function cloudSignIn(){if(!sb){alert("Configure o Supabase primeiro. Veja LEIA-ME-CLOUD.txt.");return;}const {data,error}=await sb.auth.signInWithPassword({email:$("cloudEmail").value.trim(),password:$("cloudPassword").value});if(error)alert(error.message);else{cloudUser=data.user;updateCloudStatus();await restoreCloud();}}
+async function cloudSignOut(){if(!sb)return;const {error}=await sb.auth.signOut();if(error)alert(error.message);cloudUser=null;updateCloudStatus();}
+function localSnapshot(){const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("adao_v1_"))d[k]=localStorage.getItem(k);}return d;}
+async function pushCloud(){if(!sb||!cloudUser||!navigator.onLine)return;const {error}=await sb.from(CLOUD_TABLE).upsert({user_id:cloudUser.id,data:localSnapshot(),updated_at:new Date().toISOString()},{onConflict:"user_id"});if(error){$("cloudStatus").textContent="Conectado, mas houve falha ao sincronizar: "+error.message;}else{localStorage.removeItem("adao_cloud_dirty");updateCloudStatus();}}
+function scheduleCloudSync(){if(!cloudUser||!sb)return;localStorage.setItem("adao_cloud_dirty","1");clearTimeout(syncTimer);syncTimer=setTimeout(pushCloud,900);}
+async function restoreCloud(){if(!sb||!cloudUser||!navigator.onLine)return;const {data,error}=await sb.from(CLOUD_TABLE).select("data,updated_at").eq("user_id",cloudUser.id).maybeSingle();if(error){$("cloudStatus").textContent="Não foi possível ler a nuvem: "+error.message;return;}if(data?.data&&Object.keys(data.data).length){Object.entries(data.data).forEach(([k,v])=>{if(k.startsWith("adao_v1_"))localStorage.setItem(k,v);});$("cloudStatus").textContent="Dados recuperados da nuvem. Atualizando a tela...";setTimeout(()=>location.reload(),250);}else{await pushCloud();}}
+window.addEventListener("online",()=>{if(cloudUser){if(localStorage.getItem("adao_cloud_dirty"))pushCloud();else restoreCloud();}});
+const D={"mensagem_whatsapp": "Olá! Aqui é o Adão Abreu, comercial da Bora Bahia Transportadora. 🎄 Desejo um Feliz Natal e um 2027 de boas vendas! Fazemos frete fracionado de São Paulo (Guarulhos) para Salvador, Lauro de Freitas e Simões Filho. Posso cotar o seu próximo pedido?", "email_assunto": "Feliz Natal! E o frete das compras de janeiro", "email_texto": "Olá! Desejo um Feliz Natal e um 2027 de ótimas vendas! Sou Adão Abreu, da Bora Bahia Transportadora. Fazemos frete fracionado de São Paulo (Guarulhos) para Salvador, Lauro de Freitas e Simões Filho. Posso fazer uma cotação? Se preferir não receber novos contatos, é só avisar.", "contatos": [{"empresa": "Super Bazar do Valter", "cidade": "Salvador", "telefone": "7122010500", "whatsapp": "557122010500", "email": "elianaana@hotmail.com"}, {"empresa": "Supermercado da Festa", "cidade": "Salvador", "telefone": "7141412443", "email": "contato@superfesta.net"}, {"empresa": "Mix Festas", "cidade": "Salvador"}, {"empresa": "Bazar do Valter (Pituba)", "cidade": "Salvador", "telefone": "7135067000"}, {"empresa": "Atlas Papelaria", "cidade": "Salvador", "telefone": "7121065000", "email": "vendas@atlaspapelaria.com.br"}, {"empresa": "Atacadão do Papel", "cidade": "Salvador", "telefone": "7134835252"}, {"empresa": "Atacadão do Papel (Barris)", "cidade": "Salvador", "telefone": "71991914004", "whatsapp": "5571991914004"}, {"empresa": "PG Papelaria", "cidade": "Salvador", "telefone": "71983712837", "whatsapp": "5571983712837", "email": "pgpapelariasalvador@gmail.com"}, {"empresa": "Salvador Atacadista", "cidade": "Salvador", "telefone": "7130394900", "whatsapp": "5571997041042"}, {"empresa": "Atacadão Rede Mix", "cidade": "Salvador", "telefone": "7132956500"}, {"empresa": "Atacado Super Max", "cidade": "Salvador", "telefone": "7130113082"}, {"empresa": "Centro Norte Atacadista", "cidade": "Salvador", "telefone": "7132399437"}, {"empresa": "Comércio Atacadista Nova Vida", "cidade": "Salvador", "telefone": "7134957720"}, {"empresa": "Elo das Compras", "cidade": "Salvador", "telefone": "71987717444", "whatsapp": "5571987717444"}, {"empresa": "Lima Tudo para o Lar", "cidade": "Salvador", "telefone": "7133078279"}, {"empresa": "Mais Variedades", "cidade": "Salvador", "telefone": "7133814077"}, {"empresa": "Clima Utilidades do Lar", "cidade": "Salvador", "telefone": "7133214536"}, {"empresa": "Home Decoe Comércio", "cidade": "Salvador", "telefone": "7133343744"}, {"empresa": "Embalagens Salvador", "cidade": "Salvador", "telefone": "7130432160"}, {"empresa": "Atacadão dos Fogos", "cidade": "Salvador", "telefone": "71981583111", "whatsapp": "5571981583111"}, {"empresa": "Luck Atacado", "cidade": "Lauro de Freitas", "telefone": "7132880283"}, {"empresa": "Central Papelaria", "cidade": "Lauro de Freitas", "telefone": "7133699000"}, {"empresa": "Gioca Festa", "cidade": "Lauro de Freitas", "telefone": "7135086930", "email": "contato@giocafesta.com.br"}, {"empresa": "Mega Utilidades", "cidade": "Lauro de Freitas", "instagram": "@megautilidadeslauro"}, {"empresa": "Comercial Coutrim", "cidade": "Simões Filho", "telefone": "7131721150"}, {"empresa": "Comercial de Alimentos San Martim", "cidade": "Simões Filho", "telefone": "7131721180"}, {"empresa": "Divina Atacadista de Alimentos", "cidade": "Simões Filho", "telefone": "7199168035", "whatsapp": "5571999168035", "a_testar": true}, {"empresa": "Ceea Distribuidora", "cidade": "Simões Filho", "telefone": "7198665971", "whatsapp": "5571998665971", "email": "ceeadistribuidora@gmail.com", "a_testar": true}, {"empresa": "Dario Comércio", "cidade": "Simões Filho", "telefone": "7199613300", "whatsapp": "5571999613300", "email": "dariodacebola22@gmail.com", "a_testar": true}, {"empresa": "Distribuidora ECS", "cidade": "Simões Filho", "telefone": "7196054128", "whatsapp": "5571996054128", "email": "distecs@gmail.com", "a_testar": true}, {"empresa": "EB Comercial", "cidade": "Simões Filho", "telefone": "7191971358", "whatsapp": "5571991971358", "a_testar": true}, {"empresa": "CSFV Distribuidora", "cidade": "Simões Filho", "telefone": "7196411395", "whatsapp": "5571996411395", "a_testar": true}, {"empresa": "JK Papelaria & Variedades", "cidade": "Simões Filho", "telefone": "71992707815", "whatsapp": "5571992707815"}, {"empresa": "Arte e Cor Papelaria e Festas", "cidade": "Simões Filho", "telefone": "71992858590", "whatsapp": "5571992858590"}, {"empresa": "Armarinho e Papelaria Opção", "cidade": "Simões Filho", "telefone": "7133963280"}, {"empresa": "AMF Variedades", "cidade": "Simões Filho", "telefone": "71982228603", "whatsapp": "5571982228603"}, {"empresa": "Livraria e Papelaria Kassiu", "cidade": "Simões Filho", "telefone": "7133961554"}, {"empresa": "Papelaria Sol", "cidade": "Simões Filho", "telefone": "7133966618"}, {"empresa": "L & S Papelaria", "cidade": "Simões Filho", "telefone": "7132981737"}, {"empresa": "Leo & Lo Papelaria", "cidade": "Simões Filho", "telefone": "7133963147"}]};
+const $=id=>document.getElementById(id);const key='adao_v1_';
+function get(k,d){try{return JSON.parse(localStorage.getItem(key+k))??d}catch(e){return d}}function set(k,v){localStorage.setItem(key+k,JSON.stringify(v));scheduleCloudSync()}
+let tasks=get('tasks',[]),notes=get('notes',[]),done=get('done',{});
+$('msg').value=get('msg',D.mensagem_whatsapp);$('assunto').value=get('assunto',D.email_assunto);$('emailBody').value=get('emailBody',D.email_texto);
+['msg','assunto','emailBody'].forEach(id=>$(id).addEventListener('input',()=>set(id,$(id).value)));
+cloudInit();
+function abrir(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='clientes')renderContacts();if(id==='tarefas')renderTasks();if(id==='notas')renderNotes();window.scrollTo(0,0)}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>abrir(b.dataset.tab));
+function renderContacts(){let q=norm($('busca').value||'');$('lista').innerHTML='';D.contatos.filter(c=>norm(c.empresa+' '+c.cidade).includes(q)).forEach(c=>{let el=document.createElement('div');el.className='contact';let b=document.createElement('b');b.textContent=c.empresa;el.append(b);let s=document.createElement('div');s.className='tag';s.textContent=c.cidade+(c.telefone?' · '+c.telefone:' · sem telefone')+(c.a_testar?' · número a confirmar':'');el.append(s);let r=document.createElement('div');r.className='row';function link(label,url){if(!url)return;let a=document.createElement('a');a.className='btn';a.textContent=label;a.href=url;r.append(a)}link('Ligar',c.telefone?'tel:+55'+c.telefone:null);link('WhatsApp',c.whatsapp?'https://wa.me/'+c.whatsapp+'?text='+encodeURIComponent($('msg').value):null);link('E-mail',c.email?'mailto:'+c.email+'?subject='+encodeURIComponent($('assunto').value)+'&body='+encodeURIComponent($('emailBody').value):null);el.append(r);let m=document.createElement('button');m.className='btn light';m.textContent=done[c.empresa]?'✓ Contatado':'Marcar contatado';m.onclick=()=>{done[c.empresa]=!done[c.empresa];set('done',done);renderContacts();refreshStats()};el.append(m);$('lista').append(el)})}
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function addTask(textId,dateId){let t=$(textId).value.trim();if(!t)return;tasks.unshift({id:Date.now(),text:t,date:$(dateId).value,done:false});set('tasks',tasks);$(textId).value='';renderTasks();refreshStats()}
+function renderTasks(){$('tasks').innerHTML='';if(!tasks.length){$('tasks').textContent='Nenhuma tarefa cadastrada.';return}tasks.forEach(t=>{let d=document.createElement('div');d.className='task'+(t.done?' done':'');let cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=()=>{t.done=cb.checked;set('tasks',tasks);renderTasks();refreshStats()};let sp=document.createElement('span');sp.textContent=t.text+(t.date?' · '+new Date(t.date+'T12:00:00').toLocaleDateString('pt-BR'):'');let del=document.createElement('button');del.className='btn light';del.textContent='Excluir';del.onclick=()=>{tasks=tasks.filter(x=>x.id!==t.id);set('tasks',tasks);renderTasks();refreshStats()};d.append(cb,sp,del);$('tasks').append(d)})}
+function saveNote(){let v=$('nota').value.trim();if(!v)return;notes.unshift({text:v,date:new Date().toLocaleString('pt-BR')});set('notes',notes);$('nota').value='';renderNotes()}
+function renderNotes(){$('notes').innerHTML='';notes.forEach((n,i)=>{let d=document.createElement('div');d.className='contact';let p=document.createElement('p');p.textContent=n.text;let sm=document.createElement('small');sm.textContent=n.date;let del=document.createElement('button');del.className='btn light';del.textContent='Excluir';del.onclick=()=>{notes.splice(i,1);set('notes',notes);renderNotes()};d.append(p,sm,del);$('notes').append(d)})}
+let recognition;function voiceStart(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('voiceStatus').textContent='Este navegador não oferece reconhecimento de voz. Você pode digitar a anotação.';return}recognition=new SR();recognition.lang='pt-BR';recognition.continuous=true;recognition.interimResults=true;recognition.onresult=e=>{let s='';for(let i=e.resultIndex;i<e.results.length;i++)s+=e.results[i][0].transcript+' ';$('nota').value=( $('nota').value+' '+s).trim()};recognition.onerror=e=>$('voiceStatus').textContent='Não foi possível usar o microfone: '+e.error;recognition.start();$('voiceStatus').textContent='Ouvindo... toque em Parar voz e depois em Salvar anotação.'}function voiceStop(){if(recognition)recognition.stop();$('voiceStatus').textContent='Gravação/transcrição parada. Salve sua anotação.'}
+function copyText(id){$(id).select();document.execCommand('copy');alert('Texto copiado.')}function copyEmail(){let t='Assunto: '+$('assunto').value+'\n\n'+$('emailBody').value;navigator.clipboard?.writeText(t).then(()=>alert('E-mail copiado.')).catch(()=>alert(t))}
+function refreshStats(){$('totalClientes').textContent=D.contatos.length;$('totalPendentes').textContent=tasks.filter(t=>!t.done).length;$('totalFeitos').textContent=Object.values(done).filter(Boolean).length}
+renderContacts();renderTasks();renderNotes();refreshStats();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>

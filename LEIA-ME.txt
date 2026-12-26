@@ -1,0 +1,15 @@
+SECRETÁRIA DO ADÃO 1.0
+
+O app inclui contatos importados do HTML enviado, ligações, links de WhatsApp, preparação de e-mail, tarefas, anotações e reconhecimento de voz quando suportado pelo navegador.
+
+INSTALAÇÃO NO ANDROID (PWA):
+1. Publique o conteúdo desta pasta em um serviço de hospedagem HTTPS (por exemplo GitHub Pages).
+2. Abra o endereço publicado no Chrome do Android.
+3. Menu ⋮ > Instalar aplicativo ou Adicionar à tela inicial.
+4. Abra pelo ícone.
+
+IMPORTANTE:
+- Os dados ficam salvos localmente neste aparelho; esta versão ainda não tem sincronização em nuvem nem backup automático.
+- O reconhecimento de voz depende do navegador, permissões e, em alguns aparelhos, internet.
+- Ligações, WhatsApp e e-mail abrem os aplicativos correspondentes; revise antes de enviar.
+- Telefones e e-mails importados devem ser confirmados.
