@@ -1,0 +1,76 @@
+{
+ "clients": [
+  {
+   "name": "Super Bazar do Valter",
+   "phone": "",
+   "note": "Lojista para prospecção (vendas de jan/fev). Falta telefone."
+  },
+  {
+   "name": "Supermercado da Festa",
+   "phone": "",
+   "note": "Lojista para prospecção (vendas de jan/fev). Falta telefone."
+  },
+  {
+   "name": "Mix Festas",
+   "phone": "",
+   "note": "Lojista para prospecção (vendas de jan/fev). Falta telefone."
+  },
+  {
+   "name": "Atlas Papelaria",
+   "phone": "",
+   "note": "Lojista para prospecção (vendas de jan/fev). Falta telefone."
+  },
+  {
+   "name": "Luck Atacado",
+   "phone": "",
+   "note": "Lojista para prospecção (vendas de jan/fev). Falta telefone."
+  }
+ ],
+ "tasks": [
+  {
+   "text": "Prospectar Super Bazar do Valter",
+   "date": "",
+   "done": false
+  },
+  {
+   "text": "Prospectar Supermercado da Festa",
+   "date": "",
+   "done": false
+  },
+  {
+   "text": "Prospectar Mix Festas",
+   "date": "",
+   "done": false
+  },
+  {
+   "text": "Prospectar Atlas Papelaria",
+   "date": "",
+   "done": false
+  },
+  {
+   "text": "Prospectar Luck Atacado",
+   "date": "",
+   "done": false
+  }
+ ],
+ "events": [],
+ "habits": [],
+ "notes": [
+  "Mensagem de prospecção:\nOlá! Sou Adão Abreu, comercial da Bora Bahia Transportadora. Fazemos frete fracionado de São Paulo (Guarulhos) para Salvador, Lauro de Freitas e Simões Filho. Vocês já estão planejando as compras de janeiro e fevereiro? Posso fazer uma cotação?",
+  "Meta principal: largar o cigarro.\nTambém melhorar: família, trabalho, treino e foco.\nQuero cobrança direta, sem filtro."
+ ],
+ "learned": [
+  {
+   "q": "o que preciso melhorar",
+   "a": "Cigarro em primeiro lugar. Depois: família, trabalho, treino e foco. Escolha uma ação e faça hoje."
+  },
+  {
+   "q": "mensagem de prospecção",
+   "a": "Olá! Sou Adão Abreu, comercial da Bora Bahia Transportadora. Fazemos frete fracionado de São Paulo (Guarulhos) para Salvador, Lauro de Freitas e Simões Filho. Vocês já estão planejando as compras de janeiro e fevereiro? Posso fazer uma cotação?"
+  },
+  {
+   "q": "quem sou eu",
+   "a": "Adão Abreu, comercial da Bora Bahia Transportadora."
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "clients": [
+  {
+   "name": "Super Bazar do Valter",
+   "phone": "7122010500",
+   "note": "Salvador · elianaana@hotmail.com"
+  },
+  {
+   "name": "Supermercado da Festa",
+   "phone": "7141412443",
+   "note": "Salvador · contato@superfesta.net"
+  },
+  {
+   "name": "Mix Festas",
+   "phone": "",
+   "note": "Salvador"
+  },
+  {
+   "name": "Bazar do Valter (Pituba)",
+   "phone": "7135067000",
+   "note": "Salvador"
+  },
+  {
+   "name": "Atlas Papelaria",
+   "phone": "7121065000",
+   "note": "Salvador · vendas@atlaspapelaria.com.br"
+  },
+  {
+   "name": "Atacadão do Papel",
+   "phone": "7134835252",
+   "note": "Salvador"
+  },
+  {
+   "name": "Atacadão do Papel (Barris)",
+   "phone": "71991914004",
+   "note": "Salvador"
+  },
+  {
+   "name": "PG Papelaria",
+   "phone": "71983712837",
+   "note": "Salvador · pgpapelariasalvador@gmail.com"
+  },
+  {
+   "name": "Salvador Atacadista",
+   "phone": "71997041042",
+   "note": "Salvador · outro telefone: 7130394900"
+  },
+  {
+   "name": "Atacadão Rede Mix",
+   "phone": "7132956500",
+   "note": "Salvador"
+  },
+  {
+   "name": "Atacado Super Max",
+   "phone": "7130113082",
+   "note": "Salvador"
+  },
+  {
+   "name": "Centro Norte Atacadista",
+   "phone": "7132399437",
+   "note": "Salvador"
+  },
+  {
+   "name": "Comércio Atacadista Nova Vida",
+   "phone": "7134957720",
+   "note": "Salvador"
+  },
+  {
+   "name": "Elo das Compras",
+   "phone": "71987717444",
+   "note": "Salvador"
+  },
+  {
+   "name": "Lima Tudo para o Lar",
+   "phone": "7133078279",
+   "note": "Salvador"
+  },
+  {
+   "name": "Mais Variedades",
+   "phone": "7133814077",
+   "note": "Salvador"
+  },
+  {
+   "name": "Clima Utilidades do Lar",
+   "phone": "7133214536",
+   "note": "Salvador"
+  },
+  {
+   "name": "Home Decoe Comércio",
+   "phone": "7133343744",
+   "note": "Salvador"
+  },
+  {
+   "name": "Embalagens Salvador",
+   "phone": "7130432160",
+   "note": "Salvador"
+  },
+  {
+   "name": "Atacadão dos Fogos",
+   "phone": "71981583111",
+   "note": "Salvador"
+  },
+  {
+   "name": "Luck Atacado",
+   "phone": "7132880283",
+   "note": "Lauro de Freitas"
+  },
+  {
+   "name": "Central Papelaria",
+   "phone": "7133699000",
+   "note": "Lauro de Freitas"
+  },
+  {
+   "name": "Gioca Festa",
+   "phone": "7135086930",
+   "note": "Lauro de Freitas · contato@giocafesta.com.br"
+  },
+  {
+   "name": "Mega Utilidades",
+   "phone": "",
+   "note": "Lauro de Freitas · @megautilidadeslauro"
+  },
+  {
+   "name": "Comercial Coutrim",
+   "phone": "7131721150",
+   "note": "Simões Filho"
+  },
+  {
+   "name": "Comercial de Alimentos San Martim",
+   "phone": "7131721180",
+   "note": "Simões Filho"
+  },
+  {
+   "name": "Divina Atacadista de Alimentos",
+   "phone": "71999168035",
+   "note": "Simões Filho · número a confirmar"
+  },
+  {
+   "name": "Ceea Distribuidora",
+   "phone": "71998665971",
+   "note": "Simões Filho · ceeadistribuidora@gmail.com · número a confirmar"
+  },
+  {
+   "name": "Dario Comércio",
+   "phone": "71999613300",
+   "note": "Simões Filho · dariodacebola22@gmail.com · número a confirmar"
+  },
+  {
+   "name": "Distribuidora ECS",
+   "phone": "71996054128",
+   "note": "Simões Filho · distecs@gmail.com · número a confirmar"
+  },
+  {
+   "name": "EB Comercial",
+   "phone": "71991971358",
+   "note": "Simões Filho · número a confirmar"
+  },
+  {
+   "name": "CSFV Distribuidora",
+   "phone": "71996411395",
+   "note": "Simões Filho · número a confirmar"
+  },
+  {
+   "name": "JK Papelaria & Variedades",
+   "phone": "71992707815",
+   "note": "Simões Filho"
+  },
+  {
+   "name": "Arte e Cor Papelaria e Festas",
+   "phone": "71992858590",
+   "note": "Simões Filho"
+  },
+  {
+   "name": "Armarinho e Papelaria Opção",
+   "phone": "7133963280",
+   "note": "Simões Filho"
+  },
+  {
+   "name": "AMF Variedades",
+   "phone": "71982228603",
+   "note": "Simões Filho"
+  },
+  {
+   "name": "Livraria e Papelaria Kassiu",
+   "phone": "7133961554",
+   "note": "Simões Filho"
+  },
+  {
+   "name": "Papelaria Sol",
+   "phone": "7133966618",
+   "note": "Simões Filho"
+  },
+  {
+   "name": "L & S Papelaria",
+   "phone": "7132981737",
+   "note": "Simões Filho"
+  },
+  {
+   "name": "Leo & Lo Papelaria",
+   "phone": "7133963147",
+   "note": "Simões Filho"
+  }
+ ],
+ "msg": "Olá! Aqui é o Adão Abreu, comercial da Bora Bahia Transportadora. Fazemos frete fracionado de São Paulo (Guarulhos) para Salvador, Lauro de Freitas e Simões Filho. Posso cotar o seu próximo pedido? Se preferir não receber novos contatos, é só avisar."
+}

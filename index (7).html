@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Secretária Chat Adão: organização pessoal e comercial.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Secretária Chat Adão</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f31;--panel2:#1a2940;--ink:#f4f7fb;--muted:#9aabc2;--accent:#27d3a2;--blue:#5da8ff;--line:#293951}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:84px}
+header{padding:24px 18px 18px;background:linear-gradient(135deg,#172a43,#101827 70%);border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+h1{font-size:25px;margin:5px 0 4px}header p{margin:0;color:var(--muted);font-size:13px}
+main{padding:16px;max-width:650px;margin:auto}.greeting{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.date{font-size:12px;color:var(--muted)}.section-title{font-size:16px;margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat strong{font-size:24px;display:block}.stat span{color:var(--muted);font-size:12px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.action{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:14px;padding:14px;text-align:left;font-weight:700}
+.action small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.card{margin-bottom:9px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.muted{color:var(--muted);font-size:12px}.pill{font-size:11px;padding:5px 8px;border-radius:30px;background:#183d3a;color:#71f0c6}
+nav{position:fixed;bottom:0;left:0;right:0;background:#101a2a;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center}nav button.active{color:var(--accent)}nav b{font-size:19px}
+.view{display:none}.view.active{display:block}
+input,textarea,select{width:100%;background:#0d1726;border:1px solid var(--line);color:var(--ink);padding:12px;border-radius:10px;margin:6px 0 12px;font:inherit}
+label{font-size:12px;color:var(--muted)}.primary{background:var(--accent);color:#06241c;border:0;border-radius:11px;padding:12px 16px;font-weight:800;width:100%}
+.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.item-title{font-weight:700}.empty{color:var(--muted);text-align:center;padding:24px 8px}
+.bubble{background:var(--panel2);border-radius:14px;padding:12px;margin-top:10px;white-space:pre-line}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ask{display:flex;gap:8px;align-items:center}.ask input{margin:0;flex:1;min-width:0}a.secondary{text-decoration:none;display:inline-block;margin-top:8px}textarea{min-height:75px} .topline{display:flex;justify-content:space-between;align-items:center}
+
+/* visual para celular */
+body{font-size:16px;line-height:1.45;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+header{padding:calc(18px + env(safe-area-inset-top)) 18px 18px;border-radius:0 0 24px 24px}
+h1{font-size:24px}header p{font-size:14px}
+.section-title{font-size:18px;margin:26px 0 12px}
+.card,.stat{border-radius:18px;padding:16px;overflow-wrap:anywhere}
+.stat strong{font-size:30px;color:var(--accent)}.stat span,.muted,label,.date{font-size:14px}
+.grid,.actions{gap:12px}.action{min-height:88px;font-size:16px;border-radius:18px}.action small{font-size:13px}
+input,textarea,select{font-size:16px;min-height:50px;border-radius:14px}
+.primary,.secondary{min-height:48px;font-size:15px;border-radius:14px}
+.secondary{min-width:48px;padding:11px 14px;text-align:center}
+a.secondary{display:inline-flex;align-items:center;justify-content:center}
+.ask input{border-radius:24px;padding-left:16px}.ask .secondary{border-radius:50%;width:48px;flex:none;padding:0}
+.ask .secondary:last-child{background:var(--accent);color:#06241c;border-color:var(--accent)}
+.bubble{border-left:3px solid var(--accent)}.bubble:empty{display:none}
+nav{padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;min-height:56px;font-size:12px;border-radius:14px;justify-content:center;align-content:center}
+nav button.active{background:#173531}nav b{font-size:22px}
+button:active,a.secondary:active{transform:scale(.96);opacity:.85}
+</style></head>
+<body>
+<header><div class="eyebrow">Assistente pessoal e comercial</div><h1>Secretária Chat Adão</h1><p>Sua rotina organizada em um só lugar.</p></header>
+<main>
+<section id="home" class="view active">
+ <div class="greeting"><div><div class="eyebrow">Painel do dia</div><div style="font-size:19px;font-weight:750">Olá, Adão!</div></div><div class="date" id="today"></div></div>
+ <div class="card">
+  <form id="askForm" class="ask"><input id="askText" placeholder="Fale comigo..." autocomplete="off"><button type="button" class="secondary" id="mic" aria-label="Falar">🎤</button><button class="secondary" aria-label="Enviar">➤</button></form>
+  <div id="answer" class="bubble"></div><div id="choices" class="chips"></div>
+ </div>
+ <div class="grid">
+  <div class="stat"><strong id="taskCount">0</strong><span>Tarefas pendentes</span></div>
+  <div class="stat"><strong id="clientCount">0</strong><span>Clientes cadastrados</span></div>
+ </div>
+ <h2 class="section-title">Prospecção de hoje</h2><div id="prospects"></div>
+ <h2 class="section-title">Acesso rápido</h2>
+ <div class="actions">
+  <button class="action" onclick="go('tasks')">＋ Nova tarefa<small>Organize seu dia</small></button>
+  <button class="action" onclick="go('clients')">＋ Novo cliente<small>Guarde contatos</small></button>
+  <button class="action" onclick="go('agenda')">▦ Agenda<small>Reuniões e retornos</small></button>
+  <button class="action" onclick="go('notes')">✎ Anotações<small>Ideias e recados</small></button>
+ </div>
+ <h2 class="section-title">Próximas tarefas</h2><div id="homeTasks"></div>
+ <h2 class="section-title">O que eu aprendi</h2><div id="factList"></div>
+ <h2 class="section-title">Cópia de segurança</h2>
+ <div class="chips"><button class="secondary" onclick="backup()">Salvar cópia</button><button class="secondary" onclick="restoreFile.click()">Restaurar cópia</button></div>
+ <input type="file" id="restoreFile" accept=".json" hidden>
+ <p class="muted" style="margin-top:18px">Modelo inicial • Os dados ficam salvos neste navegador do aparelho.</p>
+</section>
+<section id="tasks" class="view">
+ <div class="topline"><h2>Tarefas</h2><span class="pill">Organização</span></div>
+ <form id="taskForm"><label>O que precisa fazer?</label><input id="taskText" required placeholder="Ex.: Retornar ligação para cliente">
+ <label>Data</label><input id="taskDate" type="date"><button class="primary">Adicionar tarefa</button></form>
+ <h3 class="section-title">Minha lista</h3><div id="taskList"></div>
+</section>
+<section id="clients" class="view">
+ <div class="topline"><h2>Clientes</h2><span class="pill">Contatos</span></div>
+ <form id="clientForm"><label>Nome / Empresa</label><input id="clientName" required placeholder="Nome do cliente">
+ <label>Telefone / WhatsApp</label><input id="clientPhone" placeholder="(00) 00000-0000">
+ <label>Observação</label><textarea id="clientNote" placeholder="O que preciso lembrar sobre esse contato?"></textarea>
+ <button class="primary">Salvar cliente</button></form><h3 class="section-title">Importar lista</h3>
+ <textarea id="bulk" placeholder="Um por linha: Loja, telefone, observação"></textarea><button type="button" class="secondary" onclick="importList()">Importar</button>
+ <h3 class="section-title">Mensagem de prospecção</h3>
+ <textarea id="msgText"></textarea><button type="button" class="secondary" onclick="write('msg',msgText.value);render()">Salvar mensagem</button>
+ <h3 class="section-title">Carteira de contatos</h3><div id="clientList"></div>
+</section>
+<section id="agenda" class="view">
+ <h2>Agenda</h2><p class="muted">Cadastre reuniões, visitas e retornos importantes.</p>
+ <form id="eventForm"><label>Compromisso</label><input id="eventName" required placeholder="Ex.: Reunião comercial">
+ <label>Data e horário</label><input id="eventDate" type="datetime-local" required><button class="primary">Salvar compromisso</button></form>
+ <h3 class="section-title">Compromissos</h3><div id="eventList"></div>
+</section>
+<section id="notes" class="view">
+ <h2>Anotações</h2><p class="muted">Registre ideias, recados e informações rápidas.</p>
+ <textarea id="noteText" placeholder="Escreva sua anotação..."></textarea><button class="primary" onclick="saveNote()">Salvar anotação</button>
+ <h3 class="section-title">Anotações salvas</h3><div id="noteList"></div>
+</section>
+</main>
+<nav>
+ <button class="active" data-page="home" onclick="go('home')"><b>⌂</b>Início</button>
+ <button data-page="tasks" onclick="go('tasks')"><b>✓</b>Tarefas</button>
+ <button data-page="clients" onclick="go('clients')"><b>♙</b>Clientes</button>
+ <button data-page="agenda" onclick="go('agenda')"><b>▦</b>Agenda</button>
+ <button data-page="notes" onclick="go('notes')"><b>✎</b>Notas</button>
+</nav>
+<script>
+const read=k=>JSON.parse(localStorage.getItem('scadao_'+k)||'[]');
+const write=(k,v)=>localStorage.setItem('scadao_'+k,JSON.stringify(v));
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function go(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));render()}
+function removeItem(key,i){let a=read(key);a.splice(i,1);write(key,a);render()}
+function render(){
+ renderProspects();
+ let tasks=read('tasks'),clients=read('clients'),events=read('events'),notes=read('notes');
+ document.getElementById('taskCount').textContent=tasks.filter(x=>!x.done).length;
+ document.getElementById('clientCount').textContent=clients.length;
+ const taskHTML=(arr)=>arr.length?arr.map(x=>{const i=tasks.indexOf(x);return `<div class="card row"><div><div class="item-title" style="${x.done?'text-decoration:line-through;opacity:.55':''}">${esc(x.text)}</div><div class="muted">${esc(x.date?x.date.split('-').reverse().join('/'):'Sem data')}</div></div><div style="display:flex;gap:6px"><button class="secondary" onclick="toggleTask(${i})">${x.done?'↶':'✓'}</button><button class="secondary" onclick="removeItem('tasks',${i})">×</button></div></div>`}).join(''):'<div class="empty">Nenhuma tarefa cadastrada.</div>';
+ document.getElementById('taskList').innerHTML=taskHTML(tasks);
+ document.getElementById('homeTasks').innerHTML=taskHTML(tasks.filter(x=>!x.done).slice(0,3));
+ document.getElementById('clientList').innerHTML=clients.length?clients.map((x,i)=>`<div class="card"><div class="row"><div class="item-title">${esc(x.name)}</div><button class="secondary" onclick="removeItem('clients',${i})">×</button></div><div class="muted">${esc(x.phone)}</div><div>${esc(x.note)}</div>${zap(x.phone)}</div>`).join(''):'<div class="empty">Seus clientes aparecerão aqui.</div>';
+ document.getElementById('eventList').innerHTML=events.length?events.map((x,i)=>`<div class="card row"><div><div class="item-title">${esc(x.name)}</div><div class="muted">${new Date(x.date).toLocaleString('pt-BR')}</div>${remind(x)}</div><button class="secondary" onclick="removeItem('events',${i})">×</button></div>`).join(''):'<div class="empty">Nenhum compromisso cadastrado.</div>';
+ document.getElementById('noteList').innerHTML=notes.length?notes.map((x,i)=>`<div class="card row"><div>${esc(x)}</div><button class="secondary" onclick="removeItem('notes',${i})">×</button></div>`).join(''):'<div class="empty">Nenhuma anotação salva.</div>';
+ const facts=read('facts');
+ document.getElementById('factList').innerHTML=facts.length?facts.map((x,i)=>`<div class="card row"><div>${esc(x)}</div><button class="secondary" onclick="removeItem('facts',${i})">×</button></div>`).join(''):'<div class="empty">Diga: “aprenda que meu horário é das 8h às 18h”.</div>';
+}
+function toggleTask(i){let a=read('tasks');a[i].done=!a[i].done;write('tasks',a);render()}
+document.getElementById('taskForm').onsubmit=e=>{e.preventDefault();let a=read('tasks');a.push({text:taskText.value,date:taskDate.value,done:false});write('tasks',a);taskText.value='';taskDate.value='';render()};
+document.getElementById('clientForm').onsubmit=e=>{e.preventDefault();let a=read('clients');a.push({name:clientName.value,phone:clientPhone.value,note:clientNote.value});write('clients',a);e.target.reset();render()};
+document.getElementById('eventForm').onsubmit=e=>{e.preventDefault();let a=read('events');a.push({name:eventName.value,date:eventDate.value});write('events',a);e.target.reset();render()};
+function saveNote(){let v=noteText.value.trim();if(!v)return;let a=read('notes');a.unshift(v);write('notes',a);noteText.value='';render()}
+document.getElementById('today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
+
+// ===== Assistente =====
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const br=d=>d.split('-').reverse().join('/');
+function zap(phone){let n=String(phone||'').replace(/\D/g,'');if(n.length<10)return '';if(n.length<12)n='55'+n;return `<a class="secondary" target="_blank" rel="noopener" href="https://wa.me/${n}">Abrir WhatsApp</a>`}
+const DEF='Olá! Aqui é o Adão Abreu, comercial da Bora Bahia Transportadora. Fazemos frete fracionado de São Paulo (Guarulhos) para Salvador, Lauro de Freitas e Simões Filho. Posso cotar o seu próximo pedido? Se preferir não receber novos contatos, é só avisar.';
+const getMsg=()=>{const m=read('msg');return typeof m==='string'&&m?m:DEF};
+const digits=p=>{let n=String(p||'').replace(/\D/g,'');if(n.length<10)return '';return n.length<12?'55'+n:n};
+function contact(c){const n=digits(c.phone);if(!n)return '<div class="muted">Sem telefone válido</div>';
+ return `<a class="secondary" href="tel:+${n}">📞 Ligar</a> <a class="secondary" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(getMsg().replace(/\{nome\}/g,()=>c.name))}">💬 Mensagem</a>`}
+const due=()=>{const t=iso(new Date());return read('clients').map((c,i)=>({c,i})).filter(({c})=>!c.stop&&(!c.next||c.next<=t)).sort((a,b)=>(a.c.next||'9').localeCompare(b.c.next||'9'))};
+function mark(i,stop){const a=read('clients'),d=new Date();if(stop)a[i].stop=true;else{a[i].last=iso(d);d.setDate(d.getDate()+3);a[i].next=iso(d)}write('clients',a);render()}
+// resultado do contato: registra no cliente e marca o retorno
+function result(i,text,days,date){const a=read('clients'),c=a[i],d=new Date();c.last=iso(d);d.setDate(d.getDate()+days);c.next=date||iso(d);
+ c.history=[...(c.history||[]),br(c.last)+': '+text];write('clients',a);say(c.name+': '+text+'. Retorno em '+br(c.next)+'.');render()}
+function renderProspects(){const done=read('clients').filter(c=>c.last===iso(new Date())).length;const list=due().slice(0,Math.max(0,10-done));
+ document.getElementById('prospects').innerHTML=`<div class="muted" style="margin-bottom:8px">${done} de 10 contatos hoje</div>`+(list.length?list.map(({c,i})=>`<div class="card"><div class="item-title">${esc(c.name)}</div><div class="muted">${esc(c.note)}</div>${c.history?`<div class="muted">Último: ${esc(c.history[c.history.length-1])}</div>`:''}${contact(c)}<div class="chips"><button class="secondary" onclick="result(${i},'interessado',1)">👍 Interessado</button><button class="secondary" onclick="result(${i},'sem resposta',2)">⏳ Sem resposta</button><button class="secondary" onclick="result(${i},'sem interesse agora',30)">👎 Agora não</button><button class="secondary" onclick="mark(${i},true)">Não contatar</button></div></div>`).join(''):'<div class="empty">Sem contatos para hoje. Importe sua lista em Clientes.</div>');
+ if(document.activeElement!==msgText)msgText.value=getMsg()}
+function importList(){const have=new Set(read('clients').map(c=>digits(c.phone)));let n=0,skip=0;
+ bulk.value.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{const [name,phone='',...note]=l.split(/[,;\t]/).map(x=>x.trim());const d=digits(phone);if(!name||(d&&have.has(d))){skip++;return}have.add(d);add('clients',{name,phone,note:note.join(', ')});n++});
+ bulk.value='';render();alert(n+' importados, '+skip+' ignorados (repetidos ou sem nome).')}
+function remind(x){const f=d=>iso(d).replace(/-/g,'')+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';const a=new Date(x.date),b=new Date(+a+36e5);
+ return `<a class="secondary" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(x.name)}&dates=${f(a)}/${f(b)}&ctz=America/Bahia">🔔 Lembrar no celular</a>`}
+
+function add(key,v){const a=read(key);key==='notes'?a.unshift(v):a.push(v);write(key,a)}
+
+// acha data e hora dentro da frase e devolve a frase sem elas
+function when(text){
+ let t=text,date='',time='';const now=new Date();
+ const take=re=>{const m=norm(t).match(re);if(!m)return null;const i=m.index+m[1].length,len=m[0].length-m[1].length;t=t.slice(0,i)+' '+t.slice(i+len);return m};
+ const plus=n=>{const d=new Date(now);d.setDate(d.getDate()+n);return iso(d)};
+ t=t.normalize('NFC');
+ let m;
+ if(m=take(/(^|\s)(?:(?:as\s)\s*([01]?\d|2[0-3])(?:(?::|h)([0-5]\d)?)?|([01]?\d|2[0-3])(?::|h)([0-5]\d)?)(?:\s?horas?)?(?=\s|$|[,.!?])/))time=pad(m[2]||m[4])+':'+(m[3]||m[5]||'00');
+ if(take(/(^|\s)depois de amanha(?=\s|$|[,.!?])/))date=plus(2);
+ else if(take(/(^|\s)amanha(?=\s|$|[,.!?])/))date=plus(1);
+ else if(take(/(^|\s)hoje(?=\s|$|[,.!?])/))date=plus(0);
+ else if(m=take(/(^|\s)(?:(?:no )?dia )?(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?(?=\s|$|[,.!?])/)){let y=+(m[4]||now.getFullYear());let d=new Date(y,m[3]-1,+m[2]);if(!m[4]&&iso(d)<iso(now))d=new Date(y+1,m[3]-1,+m[2]);date=iso(d)}
+ else if(m=take(/(^|\s)(?:no )?dia (\d{1,2})(?=\s|$|[,.!?])/)){let d=new Date(now.getFullYear(),now.getMonth(),+m[2]);if(iso(d)<iso(now))d=new Date(now.getFullYear(),now.getMonth()+1,+m[2]);date=iso(d)}
+ else if(m=take(/(^|\s)(?:(?:na|no|proxima|proximo) )?(domingo|segunda|terca|quarta|quinta|sexta|sabado)(?:-feira)?(?=\s|$|[,.!?])/)){const w=['domingo','segunda','terca','quarta','quinta','sexta','sabado'].indexOf(m[2]);date=plus((w-now.getDay()+7)%7||7)}
+ return {text:t.replace(/\s+/g,' ').trim(),date,time};
+}
+
+function summary(day,label){
+ const tasks=read('tasks').filter(x=>!x.done&&x.date===day);
+ const late=read('tasks').filter(x=>!x.done&&x.date&&x.date<iso(new Date()));
+ const ev=read('events').filter(x=>x.date.slice(0,10)===day).sort((a,b)=>a.date.localeCompare(b.date));
+ let out=[];
+ ev.forEach(x=>out.push('▦ '+x.date.slice(11,16)+' '+x.name));
+ tasks.forEach(x=>out.push('✓ '+x.text));
+ if(late.length)out.push('⚠ Atrasadas: '+late.map(x=>x.text).join('; '));
+ return out.length?label+':\n'+out.join('\n'):'Nada marcado para '+label.toLowerCase()+'.';
+}
+
+function search(q){
+ const stop='o a os as um uma de da do das dos e que qual quais quem quando onde como voce sabe sobre meu minha meus minhas me eu para pra com no na em tem tenho e é sao mostre procure buscar busque'.split(' ');
+ const words=norm(q).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w&&!stop.includes(w));
+ if(!words.length)return '';
+ const all=[...read('facts'),...read('clients').map(c=>'Cliente: '+[c.name,c.phone,c.note].filter(Boolean).join(' · ')),...read('tasks').map(x=>'Tarefa: '+x.text+(x.date?' ('+br(x.date)+')':'')),...read('events').map(x=>'Compromisso: '+x.name+' ('+new Date(x.date).toLocaleString('pt-BR')+')'),...read('notes').map(n=>'Nota: '+n)];
+ const scored=all.map(x=>[words.filter(w=>norm(x).includes(w)).length,x]).filter(x=>x[0]);
+ const best=Math.max(0,...scored.map(x=>x[0]));
+ return scored.filter(x=>x[0]===best).map(x=>x[1]).slice(0,6).join('\n');
+}
+
+function save(kind,raw){
+ if(kind==='fact'){add('facts',raw);return 'Aprendi: '+raw}
+ if(kind==='note'){add('notes',raw);return 'Anotado: '+raw}
+ if(kind==='client'){
+  const m=raw.match(/\+?[\d(][\d\s().-]{7,}\d/);const phone=m?m[0].trim():'';
+  const parts=(m?raw.replace(m[0],'|'):raw.replace(',','|')).split('|').map(x=>x.replace(/^[\s,;:-]+|[\s,;:-]+$/g,''));
+  const name=parts[0]||'Sem nome';add('clients',{name,phone,note:parts[1]||''});return 'Cliente salvo: '+name+(phone?' · '+phone:'')}
+ const w=when(raw);const text=w.text||raw;
+ if(kind==='event'){
+  if(!w.date||!w.time)return 'Para marcar, diga o dia e a hora. Ex.: reunião com Maria sexta às 14h';
+  add('events',{name:text,date:w.date+'T'+w.time});return 'Marcado: '+text+' em '+br(w.date)+' às '+w.time}
+ add('tasks',{text:text+(w.time?' às '+w.time:''),date:w.date,done:false});return 'Tarefa criada: '+text+(w.date?' para '+br(w.date):'')+(w.time?' às '+w.time:'');
+}
+
+let pending='';
+function say(msg,ask){document.getElementById('answer').textContent=msg;const c=document.getElementById('choices');c.innerHTML='';
+ if(ask)[['task','Tarefa'],['note','Anotação'],['fact','Aprender'],['client','Cliente']].forEach(([k,l])=>{const b=document.createElement('button');b.className='secondary';b.textContent=l;b.onclick=()=>{
+  const h=JSON.parse(localStorage.getItem('scadao_habits')||'{}');h[norm(pending).split(' ')[0]]=k;write('habits',h);say(save(k,pending));render()};c.appendChild(b)})}
+
+function handle(input){
+ const raw=input.trim().normalize('NFC').replace(/[.!]+$/,'');if(!raw)return;
+ const n=norm(raw);let m;
+ const cmd=re=>{const x=n.match(re);return x?raw.slice(x[0].length).trim():null};
+ if((m=cmd(/^(ligar|ligue|mandar mensagem|mande mensagem|enviar mensagem|envie mensagem)( para| pra)?( o| a)? +/))&&read('clients').some(c=>norm(c.name).includes(norm(m)))){
+  const c=read('clients').find(c=>norm(c.name).includes(norm(m)));
+  if(c.stop)say(c.name+' está marcado como “Não contatar”.');else{say(c.name+': toque para continuar.');document.getElementById('choices').innerHTML=contact(c)}}
+ else if(/(pediu|interess|nao atendeu|sem resposta|retornar|ligar de volta|fechou)/.test(n)&&!/^(tarefa|aprenda|anote|lembre|reuniao)/.test(n)&&read('clients').some(c=>n.includes(norm(c.name)))){
+  const all=read('clients');let i=-1;all.forEach((c,k)=>{if(n.includes(norm(c.name))&&(i<0||c.name.length>all[i].name.length))i=k});
+  result(i,raw,/nao atendeu|sem resposta/.test(n)?2:/sem interesse|nao tem interesse/.test(n)?30:1,when(raw).date)}
+ else if(/^(lista|prospeccao|prospectar)/.test(n)){const l=due().slice(0,10);say(l.length?'Contatos para hoje:\n'+l.map((x,k)=>(k+1)+'. '+x.c.name).join('\n'):'Sem contatos para hoje.')}
+ else if((m=cmd(/^(aprenda|lembre|guarde|memorize)( se)?( de)?( que)?[ :,]+/)))say(save('fact',m));
+ else if((m=cmd(/^(anote|anotar|anotacao|nota)( que| ai)?[ :,]+/)))say(save('note',m));
+ else if((m=cmd(/^((novo|nova|cadastre|cadastrar|salve|salvar) )?(o )?cliente[ :,]+/)))say(save('client',m));
+ else if((m=cmd(/^((nova|criar|crie) )?tarefa[ :,]+|^(preciso|tenho que|me lembre de|lembrar de) +/)))say(save('task',m));
+ else if((m=cmd(/^(marque|marcar|agende|agendar)( um| uma)? +/)))say(save('event',m));
+ else if(/^(reuniao|visita|retorno|compromisso|consulta)\b/.test(n))say(save('event',raw));
+ else if(/^(resumo|meu dia|bom dia|agenda)\b|(o que|quais).*(tenho|temos|tarefas|compromissos).*(hoje|amanha)|^o que (eu )?tenho/.test(n)){const d=new Date();const t=/amanha/.test(n);if(t)d.setDate(d.getDate()+1);say(summary(iso(d),t?'Amanhã':'Hoje'))}
+ else if(/^(o que|qual|quais|quem|quando|onde|como|procure|buscar|busque|mostre)\b|\?$/.test(n))say(search(raw)||'Ainda não sei isso. Me ensine: “aprenda que ...”');
+ else{const h=JSON.parse(localStorage.getItem('scadao_habits')||'{}')[n.split(' ')[0]];
+  if(h)say(save(h,raw));else{pending=raw;say('Onde guardo “'+raw+'”? Vou lembrar da sua escolha.',true)}}
+ render();
+}
+document.getElementById('askForm').onsubmit=e=>{e.preventDefault();handle(askText.value);askText.value=''};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR)mic.hidden=true;else mic.onclick=()=>{const r=new SR();r.lang='pt-BR';r.onresult=e=>handle(e.results[0][0].transcript);r.onerror=()=>say('Não consegui ouvir. Confira a permissão do microfone ou digite.');say('Estou ouvindo...');r.start()};
+
+const KEYS=['tasks','clients','events','notes','facts','habits','msg'];
+function backup(){const d={};KEYS.forEach(k=>{const v=localStorage.getItem('scadao_'+k);if(v)d[k]=JSON.parse(v)});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='secretaria-copia-'+iso(new Date())+'.json';a.click()}
+document.getElementById('restoreFile').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());const ks=KEYS.filter(k=>d[k]);if(!ks.length)throw 0;if(confirm('Substituir os dados atuais pelos da cópia?')){ks.forEach(k=>write(k,d[k]));render();say('Cópia restaurada.')}}catch(_){say('Esse arquivo não é uma cópia válida.')}e.target.value=''};
+const first=due()[0];say(summary(iso(new Date()),'Hoje')+(first?'\nPróximo contato: '+first.c.name:''));
+render();
+</script><script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
