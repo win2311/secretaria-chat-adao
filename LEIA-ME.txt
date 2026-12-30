@@ -1,6 +1,6 @@
 SECRETÁRIA DO ADÃO 1.0
 
-O app inclui busca automática nos clientes (empresa, cidade, telefone, WhatsApp, e-mail e responsável), cadastro de novos clientes, ligações, links de WhatsApp, preparação de e-mail, tarefas, anotações e reconhecimento de voz quando suportado pelo navegador.
+O app inclui busca automática nos clientes (empresa, cidade, telefone, WhatsApp, e-mail e responsável), cadastro de novos clientes, ligações, links de WhatsApp, preparação de e-mail, tarefas, anotações e reconhecimento de voz quando suportado pelo navegador. O assistente de IA aceita pedidos em linguagem natural para alterar clientes, tarefas, anotações e mensagens, sem confirmação extra após o pedido.
 
 INSTALAÇÃO NO ANDROID (PWA):
 1. Publique o conteúdo desta pasta em um serviço de hospedagem HTTPS (por exemplo GitHub Pages).
@@ -11,5 +11,6 @@ INSTALAÇÃO NO ANDROID (PWA):
 IMPORTANTE:
 - Clientes novos e demais alterações ficam salvos localmente neste aparelho. Ao conectar uma conta Supabase configurada, os dados também sincronizam entre aparelhos.
 - O reconhecimento de voz depende do navegador, permissões e, em alguns aparelhos, internet.
+- O assistente IA exige login Supabase, uma função Edge publicada e uma chave da API OpenAI configurada no Supabase; veja LEIA-ME-CLOUD.txt. As mensagens e os dados mínimos necessários são processados pela OpenAI e podem gerar cobrança.
 - Ligações, WhatsApp e e-mail abrem os aplicativos correspondentes; revise antes de enviar.
 - Telefones e e-mails importados devem ser confirmados.

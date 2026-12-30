@@ -5,6 +5,7 @@ O que esta versão prepara:
 - Dados pessoais do app guardados numa linha por usuário no Supabase.
 - Proteção por Row Level Security: cada conta só acessa os próprios dados.
 - Dados locais continuam disponíveis no aparelho; sincronização ocorre quando conectado.
+- Assistente IA opcional: entende pedidos de alteração e executa-os sem confirmação extra, sempre dentro da conta autenticada.
 
 CONFIGURAÇÃO NECESSÁRIA (uma vez):
 1. Crie um projeto no Supabase (supabase.com) e guarde a URL e a chave anon/public.
@@ -15,9 +16,18 @@ CONFIGURAÇÃO NECESSÁRIA (uma vez):
    - anon/public key (NÃO use service_role nem secret key)
 5. Publique TODOS os arquivos da pasta em uma hospedagem HTTPS (GitHub Pages, por exemplo).
 6. Abra o site no Chrome Android e entre/crie sua conta na seção “Conta e sincronização”.
+7. Para ativar o assistente IA, instale o Supabase CLI e vincule esta pasta ao mesmo projeto da URL em supabase-config.js:
+   - `supabase login`
+   - `supabase link --project-ref SEU_PROJECT_REF`
+   Depois configure a chave da sua conta OpenAI como segredo e publique a função:
+   - `supabase secrets set OPENAI_API_KEY=sua_chave_da_api`
+   - `supabase functions deploy secretaria-assistant`
+   O `SEU_PROJECT_REF` aparece na URL do projeto Supabase. Execute os comandos na pasta do repositório. Não cole a chave no site nem no GitHub.
 
 IMPORTANTE:
 - Não envie sua senha para ninguém. Não publique service_role/secret key.
+- A chave OpenAI é guardada como segredo do Supabase Edge Function. Os pedidos e somente o contexto mínimo necessário (nomes/IDs de clientes próprios, tarefas e trechos de anotações) são enviados à API OpenAI e podem gerar cobrança na sua conta OpenAI.
+- O assistente exige login válido, altera somente dados do app da conta autenticada e não envia mensagens, faz ligações ou altera permissões. Mudanças solicitadas são executadas sem confirmação extra; exclusões explícitas são registradas como exclusões sincronizadas.
 - A URL e a chave anon/public são destinadas ao cliente; a segurança dos dados depende das políticas RLS incluídas no SQL.
 - Esta versão sincroniza um retrato dos dados do aplicativo por conta. Se editar o mesmo dado em dois aparelhos simultaneamente, a última gravação pode prevalecer.
 - Para primeiro acesso em um aparelho novo, entre na mesma conta com internet para recuperar os dados.

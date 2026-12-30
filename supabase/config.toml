@@ -1,0 +1,4 @@
+project_id = "secretaria-chat-adao"
+
+[functions.secretaria-assistant]
+verify_jwt = true
